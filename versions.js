@@ -21,7 +21,7 @@
   VERSIONS.forEach(function (v) { if (here === root + v.path) current = v; });
 
   var css = "" +
-    "#vswitch{position:fixed;left:16px;bottom:16px;z-index:2147483647;font:500 13px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff}" +
+    "#vswitch{display:block!important;visibility:visible!important;position:fixed;left:16px;bottom:16px;z-index:2147483647;font:500 13px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff}" +
     "#vswitch *{box-sizing:border-box}" +
     "#vswitch .vs-bar{display:flex;align-items:center;gap:4px;background:rgba(11,21,48,.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}" +
     "#vswitch .vs-title{padding:0 8px 0 10px;color:#9aabdd;font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-size:11px}" +
@@ -31,15 +31,17 @@
     "#vswitch a:focus-visible{outline:2px solid #9aabdd}" +
     "#vswitch .vs-x{padding:7px 10px;color:#8a96a3}" +
     "#vswitch.min .vs-bar>a:not(.vs-x){display:none}" +
-    "@media(max-width:640px){#vswitch{left:8px;right:8px}#vswitch .vs-bar{overflow-x:auto}}" +
-    "@media print{#vswitch{display:none}}";
+    "@media(max-width:640px){#vswitch{left:8px;right:8px}#vswitch .vs-bar{overflow-x:auto;justify-content:space-between}#vswitch a{padding:7px 9px}#vswitch .vs-title{padding:0 2px 0 8px;font-size:10px}}" +
+    "@media print{#vswitch{display:none!important}}";
 
   var style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
 
-  var box = document.createElement("nav");
+  // div (et non nav) : les pages masquent leurs <nav> sur mobile
+  var box = document.createElement("div");
   box.id = "vswitch";
+  box.setAttribute("role", "navigation");
   box.setAttribute("aria-label", "Versions du site");
   var bar = document.createElement("div");
   bar.className = "vs-bar";
