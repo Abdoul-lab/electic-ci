@@ -419,5 +419,6 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>do
 const c=document.querySelector('[data-count]');
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();let n=0;const end=+c.dataset.count;const s=setInterval(()=>{c.textContent=++n;if(n>=end)clearInterval(s)},30)}}).observe(c);
 </script>
+<script src="versions.js" defer></script>
 </body>
 </html>
