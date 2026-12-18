@@ -8,8 +8,7 @@
   var VERSIONS = [
     { id: "reconstruction-2024", label: "Reconstruction 2024", note: "Textes d'origine, nouveau design", path: "" },
     { id: "style-tronix", label: "Style Tronix", note: "Textes d'origine, style de la démo Tronix", path: "versions/style-tronix/" },
-    { id: "circuit-bleu", label: "Circuit bleu", note: "Style de la page de maintenance, en bleu", path: "versions/circuit-bleu/" },
-    { id: "maintenance-2026", label: "Maintenance 2026", note: "Page actuellement en ligne sur electic-ci.com", path: "versions/maintenance-2026/" }
+    { id: "circuit-bleu", label: "Circuit bleu", note: "Style de la page de maintenance, en bleu", path: "versions/circuit-bleu/" }
   ];
 
   var script = document.currentScript;
