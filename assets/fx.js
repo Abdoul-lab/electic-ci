@@ -15,16 +15,114 @@
   function $$(s, c) { return [].slice.call((c || document).querySelectorAll(s)); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
-  /* ---------- Barre de progression de lecture ---------- */
-  var bar = el("div", "fx-progress");
-  document.body.appendChild(bar);
+  /* ---------- Bouton « haut de page » (toutes versions) ---------- */
+  $$(".totop").forEach(function (o) { o.remove(); });
+  var top = el("a", "fx-top",
+    '<svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle class="v" cx="30" cy="30" r="27"/></svg>' +
+    '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>');
+  top.href = "#";
+  top.setAttribute("aria-label", "Haut de page");
+  top.addEventListener("click", function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+  document.body.appendChild(top);
+  var ringV = $(".ring .v", top), RING = 2 * Math.PI * 27;
+  ringV.style.strokeDasharray = RING;
+  // Se place au-dessus de la barre « Versions » quand elle passe dessous (mobile)
+  function placeTop() {
+    var b = 20, vs = document.getElementById("vswitch");
+    if (vs) {
+      var r = vs.getBoundingClientRect();
+      if (r.height && r.right > innerWidth - 20 - 56 - 8) b = Math.max(20, innerHeight - r.top + 12);
+    }
+    top.style.bottom = b + "px";
+  }
   function onScroll() {
     var h = document.documentElement;
-    var max = (h.scrollHeight - h.clientHeight) || 1;
-    bar.style.transform = "scaleX(" + Math.min(1, h.scrollTop / max) + ")";
+    var p = Math.min(1, h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1));
+    ringV.style.strokeDashoffset = RING * (1 - p);
+    top.classList.toggle("show", h.scrollTop > 500);
   }
   addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  addEventListener("resize", placeTop);
+  document.addEventListener("DOMContentLoaded", function () {
+    placeTop();
+    var vs = document.getElementById("vswitch");
+    if (vs && window.ResizeObserver) new ResizeObserver(placeTop).observe(vs);
+  });
+  onScroll(); placeTop();
+
+  /* ---------- Sommaire : titre de la partie en cours, en grand ---------- */
+  var LABELS = {
+    a: [["#apropos", "Qui sommes-nous"], ["#services", "Nos solutions & services"], [".provider", "Fournisseur de solutions"], [".process", "Notre cycle de travail"], ["#devis", "Besoin d'une consultation ?"], [".clients", "Nos clients"], ["footer", "Contact"]],
+    b: [["#services", "Nos solutions & services"], ["#apropos", "Qui sommes-nous"], ["#devis", "Besoin d'une consultation ?"], [".welcome", "Fournisseur de solutions"], [".stats", "ELECTIC en chiffres"], [".process", "Notre cycle de travail"], [".provider", "L'intégration informatique"], [".brands", "Nos clients"], ["footer", "Contact"]],
+    c: [["#apropos", "Qui sommes-nous"], ["#services", "Nos solutions & services"], [".provider", "Fournisseur de solutions"], [".process", "Notre cycle de travail"], ["#devis", "Besoin d'une consultation ?"], [".clients", "Nos clients"], ["footer", "Contact"]]
+  }[d];
+  var chapters = LABELS.map(function (l) { return { el: $(l[0]), label: l[1] }; }).filter(function (c) { return c.el; });
+  var heroEl = $(".hero");
+  if (chapters.length) {
+    var chap = el("div", "fx-chap",
+      '<div class="in"><span class="num"></span><span class="sep"></span><div class="stage"></div><div class="dots"></div></div><i class="line"></i>');
+    chap.setAttribute("aria-hidden", "true");
+    document.body.appendChild(chap);
+    var h2 = $("section h2");
+    if (h2) chap.style.setProperty("--fx-ff", getComputedStyle(h2).fontFamily);
+    var stage = $(".stage", chap), numEl = $(".num", chap), line = $(".line", chap), dots = $(".dots", chap);
+    var header = $("header.main") || $("header");
+    var cur = -1, offset = 0;
+    function n2(i) { return (i < 9 ? "0" : "") + (i + 1); }
+    chapters.forEach(function (c, i) {
+      var b = el("button", "", "<span>" + c.label + "</span>");
+      b.type = "button";
+      b.tabIndex = -1;
+      b.addEventListener("click", function () { scrollTo({ top: c.el.getBoundingClientRect().top + scrollY - offset + 2, behavior: reduce ? "auto" : "smooth" }); });
+      dots.appendChild(b);
+    });
+    function setTitle(i, down) {
+      var old = $(".ttl", stage);
+      var t = el("span", "ttl", chapters[i].label);
+      stage.appendChild(t);
+      numEl.textContent = n2(i) + " / " + n2(chapters.length - 1);
+      [].forEach.call(dots.children, function (b, k) { b.classList.toggle("on", k === i); });
+      if (reduce || !t.animate) { if (old) old.remove(); return; }
+      var big = "scale(1.45)", small = "scale(.55)";
+      t.animate([{ opacity: 0, transform: down ? small : big, filter: "blur(6px)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0)" }],
+        { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
+      if (old) {
+        old.classList.add("out");
+        old.animate([{ opacity: 1, transform: "scale(1)", filter: "blur(0)" }, { opacity: 0, transform: down ? big : small, filter: "blur(6px)" }],
+          { duration: 500, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).onfinish = function () { old.remove(); };
+      }
+    }
+    var tick2 = false;
+    function updateChap() {
+      tick2 = false;
+      var hb = 0;
+      if (header) {
+        var pos = getComputedStyle(header).position;
+        if (pos === "sticky" || pos === "fixed") hb = Math.max(0, header.getBoundingClientRect().bottom);
+      }
+      chap.style.top = hb + "px";
+      offset = hb + chap.offsetHeight;
+      root.style.setProperty("--fx-off", offset + "px");
+      var probe = offset + innerHeight * 0.18;
+      var showIt = heroEl ? heroEl.getBoundingClientRect().bottom < probe : scrollY > 300;
+      chap.classList.toggle("show", showIt);
+      var i = -1;
+      chapters.forEach(function (c, k) { if (c.el.getBoundingClientRect().top <= probe) i = k; });
+      if (i < 0) i = 0;
+      // Fin de page : dernière partie
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = chapters.length - 1;
+      if (i !== cur) { setTitle(i, i > cur); cur = i; }
+      // Avancement dans la partie
+      var r = chapters[i].el.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (probe - r.top) / (r.height || 1)));
+      line.style.transform = "scaleX(" + p.toFixed(3) + ")";
+    }
+    function onChap() { if (!tick2) { tick2 = true; requestAnimationFrame(updateChap); } }
+    addEventListener("scroll", onChap, { passive: true });
+    addEventListener("resize", onChap);
+    addEventListener("load", onChap);
+    updateChap();
+  }
 
   /* ---------- Extras propres à chaque design ---------- */
   if (d === "a") {
