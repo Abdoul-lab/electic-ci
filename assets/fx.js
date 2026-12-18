@@ -59,60 +59,90 @@
   var chapters = LABELS.map(function (l) { return { el: $(l[0]), label: l[1] }; }).filter(function (c) { return c.el; });
   var heroEl = $(".hero");
   if (chapters.length) {
+    var logoImg = $(".brandlogo img");
     var chap = el("div", "fx-chap",
-      '<div class="in"><span class="num"></span><span class="sep"></span><div class="stage"></div><div class="dots"></div></div><i class="line"></i>');
-    chap.setAttribute("aria-hidden", "true");
+      '<div class="in">' +
+        '<a class="lg" href="#" aria-label="Haut de page"><img alt="" src="' + (logoImg ? logoImg.getAttribute("src") : "") + '"></a>' +
+        '<span class="num"></span><span class="sep"></span>' +
+        '<div class="stage"></div>' +
+        '<div class="dots"></div>' +
+        '<button class="mn" type="button" aria-label="Sommaire" aria-expanded="false"><i></i><i></i><i></i></button>' +
+      '</div><i class="line"></i><div class="panel"></div>');
     document.body.appendChild(chap);
     var h2 = $("section h2");
     if (h2) chap.style.setProperty("--fx-ff", getComputedStyle(h2).fontFamily);
-    var stage = $(".stage", chap), numEl = $(".num", chap), line = $(".line", chap), dots = $(".dots", chap);
+    var stage = $(".stage", chap), numEl = $(".num", chap), line = $(".line", chap),
+        dots = $(".dots", chap), panel = $(".panel", chap), mn = $(".mn", chap);
+    // En-tête d'origine : s'efface quand la barre sommaire prend le relais
     var header = $("header.main") || $("header");
-    var cur = -1, offset = 0;
+    if (header) header.classList.add("fx-hdr");
+    var cur = -1, offset = 64;
     function n2(i) { return (i < 9 ? "0" : "") + (i + 1); }
+    function go(c) {
+      closePanel();
+      scrollTo({ top: c.el.getBoundingClientRect().top + scrollY - offset + 2, behavior: reduce ? "auto" : "smooth" });
+    }
+    function closePanel() { chap.classList.remove("open"); mn.setAttribute("aria-expanded", "false"); }
+    mn.addEventListener("click", function () {
+      var o = chap.classList.toggle("open");
+      mn.setAttribute("aria-expanded", o ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) { if (!chap.contains(e.target)) closePanel(); });
+    $(".lg", chap).addEventListener("click", function (e) { e.preventDefault(); closePanel(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
     chapters.forEach(function (c, i) {
       var b = el("button", "", "<span>" + c.label + "</span>");
-      b.type = "button";
-      b.tabIndex = -1;
-      b.addEventListener("click", function () { scrollTo({ top: c.el.getBoundingClientRect().top + scrollY - offset + 2, behavior: reduce ? "auto" : "smooth" }); });
+      b.type = "button"; b.setAttribute("aria-label", c.label);
+      b.addEventListener("click", function () { go(c); });
       dots.appendChild(b);
+      var r = el("button", "", "<em>" + n2(i) + "</em>" + c.label);
+      r.type = "button";
+      r.addEventListener("click", function () { go(c); });
+      panel.appendChild(r);
     });
+    // Réduit la taille du titre pour qu'il tienne en entier dans la barre
+    function fit(t) {
+      t.style.fontSize = "";
+      var w = stage.clientWidth, sw = t.scrollWidth;
+      if (w && sw > w) t.style.fontSize = Math.max(15, parseFloat(getComputedStyle(t).fontSize) * (w - 4) / sw) + "px";
+    }
+    addEventListener("resize", function () { var t = $(".ttl", stage); if (t) fit(t); });
+    var outs = [];
     function setTitle(i, down) {
+      // Un seul titre sortant à la fois : les précédents sont retirés tout de suite
+      outs.forEach(function (o) { o.remove(); }); outs = [];
       var old = $(".ttl", stage);
       var t = el("span", "ttl", chapters[i].label);
       stage.appendChild(t);
+      fit(t);
       numEl.textContent = n2(i) + " / " + n2(chapters.length - 1);
       [].forEach.call(dots.children, function (b, k) { b.classList.toggle("on", k === i); });
-      if (reduce || !t.animate) { if (old) old.remove(); return; }
-      var big = "scale(1.45)", small = "scale(.55)";
-      t.animate([{ opacity: 0, transform: down ? small : big, filter: "blur(6px)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0)" }],
-        { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
-      if (old) {
-        old.classList.add("out");
-        old.animate([{ opacity: 1, transform: "scale(1)", filter: "blur(0)" }, { opacity: 0, transform: down ? big : small, filter: "blur(6px)" }],
-          { duration: 500, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).onfinish = function () { old.remove(); };
-      }
+      [].forEach.call(panel.children, function (b, k) { b.classList.toggle("on", k === i); });
+      if (!old) return;
+      old.classList.remove("ttl"); old.classList.add("ttl-out");
+      if (reduce || !t.animate) { old.remove(); return; }
+      outs.push(old);
+      var big = "scale(1.5)", small = "scale(.5)";
+      t.animate([{ opacity: 0, transform: down ? small : big, filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+        { duration: 600, easing: "cubic-bezier(.2,.8,.2,1)" });
+      old.animate([{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: down ? big : small, filter: "blur(8px)" }],
+        { duration: 450, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).onfinish = function () { old.remove(); };
     }
     var tick2 = false;
     function updateChap() {
       tick2 = false;
-      var hb = 0;
-      if (header) {
-        var pos = getComputedStyle(header).position;
-        if (pos === "sticky" || pos === "fixed") hb = Math.max(0, header.getBoundingClientRect().bottom);
-      }
-      chap.style.top = hb + "px";
-      offset = hb + chap.offsetHeight;
+      offset = chap.offsetHeight;
       root.style.setProperty("--fx-off", offset + "px");
-      var probe = offset + innerHeight * 0.18;
-      var showIt = heroEl ? heroEl.getBoundingClientRect().bottom < probe : scrollY > 300;
-      chap.classList.toggle("show", showIt);
-      var i = -1;
+      var probe = offset + innerHeight * 0.35;
+      var showIt = heroEl ? heroEl.getBoundingClientRect().bottom < offset + 40 : scrollY > 300;
+      if (chap.classList.contains("show") !== showIt) {
+        chap.classList.toggle("show", showIt);
+        root.classList.toggle("fx-chap-on", showIt);
+        if (!showIt) closePanel();
+      }
+      var i = 0;
       chapters.forEach(function (c, k) { if (c.el.getBoundingClientRect().top <= probe) i = k; });
-      if (i < 0) i = 0;
-      // Fin de page : dernière partie
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = chapters.length - 1;
       if (i !== cur) { setTitle(i, i > cur); cur = i; }
-      // Avancement dans la partie
       var r = chapters[i].el.getBoundingClientRect();
       var p = Math.min(1, Math.max(0, (probe - r.top) / (r.height || 1)));
       line.style.transform = "scaleX(" + p.toFixed(3) + ")";
