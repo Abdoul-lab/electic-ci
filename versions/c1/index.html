@@ -162,6 +162,7 @@ footer ul a:hover{color:var(--blue)}
 .brandlogo b{font-family:'Arial Black','Arial Bold',Gadget,sans-serif;font-weight:900;color:#3853a4;letter-spacing:.02em}
 .brandlogo.light b{color:#fff}
 </style>
+<link rel="stylesheet" href="../../assets/fx.css">
 </head>
 <body>
 
@@ -363,6 +364,7 @@ const s=setInterval(()=>{n++;c.textContent=String(n).padStart(2,'0');if(n>=end)c
 const bars=document.querySelectorAll('.bar i');
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();bars.forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w,i*250))}}).observe(document.querySelector('.meter'));
 </script>
+<script src="../../assets/fx.js" data-design="c" defer></script>
 <script src="../../versions.js" defer></script>
 </body>
 </html>

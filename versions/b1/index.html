@@ -235,6 +235,7 @@ footer ul a:hover{color:#fff}
 .brandlogo b{font-family:'Arial Black','Arial Bold',Gadget,sans-serif;font-weight:900;color:#3853a4;letter-spacing:.02em}
 .brandlogo.light b{color:#fff}
 </style>
+<link rel="stylesheet" href="../../assets/fx.css">
 </head>
 <body>
 
@@ -509,6 +510,7 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>do
 const c=document.querySelector('[data-count]');
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();let n=0;const end=+c.dataset.count;const s=setInterval(()=>{c.textContent=++n;if(n>=end)clearInterval(s)},30)}}).observe(c);
 </script>
+<script src="../../assets/fx.js" data-design="b" defer></script>
 <script src="../../versions.js" defer></script>
 </body>
 </html>
