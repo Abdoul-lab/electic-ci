@@ -8,7 +8,7 @@
   var VERSIONS = [
     { id: "reconstruction-2024", label: "Reconstruction 2024", note: "Textes d'origine, nouveau design", path: "" },
     { id: "style-tronix", label: "Style Tronix", note: "Textes d'origine, style de la démo Tronix", path: "versions/style-tronix/" },
-    { id: "archive-2024", label: "Archive brute", note: "Page d'origine du 14 août 2024, sans mise en forme", path: "versions/archive-2024/" },
+    { id: "circuit-bleu", label: "Circuit bleu", note: "Style de la page de maintenance, en bleu", path: "versions/circuit-bleu/" },
     { id: "maintenance-2026", label: "Maintenance 2026", note: "Page actuellement en ligne sur electic-ci.com", path: "versions/maintenance-2026/" }
   ];
 
@@ -68,6 +68,11 @@
   bar.appendChild(toggle);
 
   box.appendChild(bar);
+  // Espace en bas de page pour que le bandeau ne cache pas le pied de page
+  var spacer = document.createElement("div");
+  spacer.setAttribute("aria-hidden", "true");
+  spacer.style.cssText = "height:64px;flex-shrink:0;background:inherit";
+  document.body.appendChild(spacer);
   document.body.appendChild(box);
   var saved = null;
   try { saved = localStorage.getItem("vswitch-min"); } catch (e) {}
