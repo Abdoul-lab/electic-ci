@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E59F2'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="../../assets/electic-e.png">
 <style>
 :root{
   --blue:#0E59F2;
@@ -228,6 +228,12 @@ footer ul a:hover{color:#fff}
   .topbar ul{justify-content:center;gap:10px 22px}
   .f-contact .ic{width:84px;height:84px;flex-basis:84px}
 }
+
+/* Logo ELECTIC (d'après les proformas) */
+.brandlogo{display:inline-flex;align-items:center;gap:.28em;text-decoration:none;line-height:1}
+.brandlogo img{height:1.12em;width:auto;display:block;border-radius:.1em}
+.brandlogo b{font-family:'Arial Black','Arial Bold',Gadget,sans-serif;font-weight:900;color:#3853a4;letter-spacing:.02em}
+.brandlogo.light b{color:#fff}
 </style>
 </head>
 <body>
@@ -250,10 +256,7 @@ footer ul a:hover{color:#fff}
   <!-- En-tête -->
   <header>
     <div class="container">
-      <a href="#" class="logo" aria-label="ELECTIC">
-        <span class="mark"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" stroke="#0E59F2" stroke-width="4" stroke-linejoin="round"/><path d="M26 12 16 27h7l-2 10 11-15h-7z" fill="#0E59F2"/></svg></span>
-        <span class="name"><small>SOLUTION</small>Electic</span>
-      </a>
+      <a href="#" class="brandlogo" aria-label="ELECTIC" style="font-size:32px"><img src="../../assets/electic-e.png" alt=""><b>ELECTIC</b></a>
       <nav id="nav">
         <ul>
           <li><a href="#" class="active">Accueil</a></li>
@@ -456,7 +459,7 @@ footer ul a:hover{color:#fff}
     <div class="center"><span class="tag center">Ils nous font confiance</span></div>
     <h2 class="title center">Nos clients</h2>
     <div class="grid">
-      <div class="brand"><span><i></i>SOCIAM</span></div>
+      <div class="brand"><img src="../../assets/sociam.jpg" alt="SOCIAM" style="height:86px"></div>
       <div class="brand"><span><i></i>GTI</span></div>
       <div class="brand"><span><i></i>ISCOLLEGE</span></div>
       <div class="brand"><span><i></i>AL JAWAD</span></div>

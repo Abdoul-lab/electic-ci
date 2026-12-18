@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E59F2'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/electic-e.png">
 <style>
 :root{
   --primary:#0E59F2;
@@ -195,6 +195,12 @@ footer ul a:hover{color:#fff}
   .steps,.f-grid{grid-template-columns:1fr}
   .topbar{display:none}
 }
+
+/* Logo ELECTIC (d'après les proformas) */
+.brandlogo{display:inline-flex;align-items:center;gap:.28em;text-decoration:none;line-height:1}
+.brandlogo img{height:1.12em;width:auto;display:block;border-radius:.1em}
+.brandlogo b{font-family:'Arial Black','Arial Bold',Gadget,sans-serif;font-weight:900;color:#3853a4;letter-spacing:.02em}
+.brandlogo.light b{color:#fff}
 </style>
 </head>
 <body>
@@ -220,10 +226,7 @@ footer ul a:hover{color:#fff}
 <!-- En-tête -->
 <header class="main">
   <div class="container">
-    <a href="#" class="logo" aria-label="ELECTIC">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h6l-2 8 10-12h-6z"/></svg></span>
-      <span>ELECTIC<small>Intégrateur de solution</small></span>
-    </a>
+    <a href="#" class="brandlogo" aria-label="ELECTIC" style="font-size:30px"><img src="assets/electic-e.png" alt=""><b>ELECTIC</b></a>
     <nav id="nav">
       <ul>
         <li><a href="#main" class="active">Accueil</a></li>
@@ -369,8 +372,8 @@ footer ul a:hover{color:#fff}
 <section class="clients" aria-label="Nos clients">
   <div class="container">
     <div class="track"><div class="inner">
-      <div class="client">SOCIAM</div><div class="client">GTI</div><div class="client">ISCOLLEGE</div><div class="client">AL JAWAD</div><div class="client">SMART</div><div class="client">IDECA</div><div class="client">ACS</div><div class="client">LMB</div><div class="client">SKYPARK</div>
-      <div class="client" aria-hidden="true">SOCIAM</div><div class="client" aria-hidden="true">GTI</div><div class="client" aria-hidden="true">ISCOLLEGE</div><div class="client" aria-hidden="true">AL JAWAD</div><div class="client" aria-hidden="true">SMART</div><div class="client" aria-hidden="true">IDECA</div><div class="client" aria-hidden="true">ACS</div><div class="client" aria-hidden="true">LMB</div><div class="client" aria-hidden="true">SKYPARK</div>
+      <div class="client"><img src="assets/sociam.jpg" alt="SOCIAM" style="height:62px;mix-blend-mode:multiply"></div><div class="client">GTI</div><div class="client">ISCOLLEGE</div><div class="client">AL JAWAD</div><div class="client">SMART</div><div class="client">IDECA</div><div class="client">ACS</div><div class="client">LMB</div><div class="client">SKYPARK</div>
+      <div class="client" aria-hidden="true"><img src="assets/sociam.jpg" alt="" style="height:62px;mix-blend-mode:multiply"></div><div class="client" aria-hidden="true">GTI</div><div class="client" aria-hidden="true">ISCOLLEGE</div><div class="client" aria-hidden="true">AL JAWAD</div><div class="client" aria-hidden="true">SMART</div><div class="client" aria-hidden="true">IDECA</div><div class="client" aria-hidden="true">ACS</div><div class="client" aria-hidden="true">LMB</div><div class="client" aria-hidden="true">SKYPARK</div>
     </div></div>
   </div>
 </section>
@@ -381,7 +384,7 @@ footer ul a:hover{color:#fff}
   <div class="container">
     <div class="f-grid">
       <div class="f-about">
-        <a href="#" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h6l-2 8 10-12h-6z"/></svg></span><span>ELECTIC<small>Intégrateur de solution</small></span></a>
+        <a href="#" class="brandlogo light" aria-label="ELECTIC" style="font-size:28px;margin-bottom:22px"><img src="assets/electic-e.png" alt=""><b>ELECTIC</b></a>
         <h5>À propos de nous</h5>
         <p>À Electic, nous nous efforçons de fournir des solutions personnalisées qui optimisent l'efficacité opérationnelle, stimulent la croissance et renforcent la compétitivité sur le marché.</p>
         <div class="social">
