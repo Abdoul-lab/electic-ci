@@ -6,9 +6,12 @@
  */
 (function () {
   var VERSIONS = [
-    { id: "reconstruction-2024", label: "Reconstruction 2024", note: "Textes d'origine, nouveau design", path: "" },
-    { id: "style-tronix", label: "Style Tronix", note: "Textes d'origine, style de la démo Tronix", path: "versions/style-tronix/" },
-    { id: "circuit-bleu", label: "Circuit bleu", note: "Style de la page de maintenance, en bleu", path: "versions/circuit-bleu/" }
+    { id: "a1", label: "A1", note: "A · Reconstruction 2024 — bleu d'origine", path: "" },
+    { id: "a2", label: "A2", note: "A · Reconstruction 2024 — bleu du logo", path: "versions/a2/" },
+    { id: "b1", label: "B1", note: "B · Style Tronix — bleu d'origine", path: "versions/b1/" },
+    { id: "b2", label: "B2", note: "B · Style Tronix — bleu du logo", path: "versions/b2/" },
+    { id: "c1", label: "C1", note: "C · Circuit bleu — bleu d'origine", path: "versions/c1/" },
+    { id: "c2", label: "C2", note: "C · Circuit bleu — bleu du logo", path: "versions/c2/" }
   ];
 
   var script = document.currentScript;
@@ -51,6 +54,7 @@
     a.textContent = v.label;
     a.title = v.note;
     if (v === current) a.setAttribute("aria-current", "page");
+    if (/1$/.test(v.id) && v !== VERSIONS[0]) a.style.marginLeft = "10px"; // sépare A | B | C
     bar.appendChild(a);
   });
 

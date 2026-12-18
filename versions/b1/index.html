@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELECTIC – Intégrateur de solution</title>
+<meta name="description" content="ELECTIC – Le meilleur de l’intégration de solution informatique, Abidjan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../../assets/electic-e.png">
+<style>
+:root{
+  --blue:#0E59F2;
+  --blue-soft:#e8eeff;
+  --heading:#14161c;
+  --text:#6b6f7b;
+  --line:#e6e9f2;
+  --navy:#0c1532;
+  --navy-2:#111c40;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;color:var(--text);font-size:17px;line-height:1.75;background:#fff;overflow-x:hidden}
+h1,h2,h3,h4,h5{color:var(--heading);font-weight:500;line-height:1.2}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:min(1200px,90%);margin:0 auto}
+
+/* Éléments communs */
+.tag{display:inline-flex;align-items:center;gap:16px;font-size:15px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:var(--heading);margin-bottom:18px}
+.tag::before,.tag.center::after{content:"";width:9px;height:9px;border-radius:2px;background:var(--blue);box-shadow:0 0 0 4px rgba(14,89,242,.08)}
+.center{text-align:center}
+.tag.center{justify-content:center}
+.title{font-size:clamp(32px,4.2vw,54px);margin-bottom:22px}
+.title .hl{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-weight:500;font-size:17px;padding:18px 44px;border-radius:50px;transition:.3s;border:0;cursor:pointer}
+.btn:hover{background:var(--navy);transform:translateY(-2px)}
+.section{padding:120px 0}
+
+/* Barre supérieure */
+.topbar{font-size:15px;color:var(--heading);border-bottom:1px solid rgba(20,22,28,.07)}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap}
+.topbar ul{display:flex;gap:26px;flex-wrap:wrap}
+.topbar li{display:flex;align-items:center;gap:8px}
+.topbar svg{width:16px;height:16px;color:var(--blue)}
+
+/* En-tête */
+.top{background:linear-gradient(180deg,#d9defe 0%,#e6e9ff 45%,#fff 100%);position:relative}
+header .container{display:flex;align-items:center;justify-content:space-between;height:100px;gap:30px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:48px;height:48px;display:grid;place-items:center}
+.logo .mark svg{width:48px;height:48px}
+.logo .name{font-size:36px;font-weight:600;color:var(--heading);letter-spacing:-.5px;line-height:1;position:relative}
+.logo .name small{position:absolute;right:0;top:-12px;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--blue)}
+nav ul{display:flex;gap:38px;font-weight:500;color:var(--heading)}
+nav a{transition:.2s}
+nav a:hover,nav a.active{color:var(--blue)}
+nav li{position:relative}
+nav .sub{display:none;position:absolute;top:100%;left:-16px;background:#fff;border-radius:10px;box-shadow:0 20px 40px rgba(12,21,50,.12);padding:10px 0;min-width:160px;flex-direction:column;gap:0;z-index:20}
+nav .sub a{display:block;padding:6px 18px}
+nav li:hover .sub{display:flex}
+.hdr-right{display:flex;align-items:center;gap:16px}
+.burger{display:none;width:62px;height:62px;border-radius:6px;background:#eef1fb;border:0;color:var(--blue);cursor:pointer;place-items:center}
+.burger svg{width:26px;height:26px}
+
+/* Hero */
+.hero{padding:90px 0 40px}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,76px);font-weight:500;letter-spacing:-1px;margin-bottom:28px}
+.hero h1 span{display:block;color:var(--blue);font-weight:400}
+.hero p{max-width:600px;margin-bottom:46px}
+.hero .actions{display:flex;align-items:center;gap:50px}
+.play{width:70px;height:70px;border-radius:50%;background:var(--blue);display:grid;place-items:center;position:relative;transition:.3s}
+.play::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(14,89,242,.35);animation:pulse 2s infinite}
+@keyframes pulse{from{transform:scale(.85);opacity:1}to{transform:scale(1.3);opacity:0}}
+.play svg{width:18px;height:18px;color:#fff;margin-left:3px}
+.blob{aspect-ratio:1/1;max-width:560px;width:100%;margin-left:auto;border-radius:47% 53% 46% 54%/54% 44% 56% 46%;background:linear-gradient(155deg,#7c7cf5 0%,#3a4fe0 45%,#0E59F2 100%);position:relative;overflow:hidden;box-shadow:0 40px 80px rgba(14,89,242,.25);animation:morph 12s ease-in-out infinite}
+@keyframes morph{50%{border-radius:55% 45% 52% 48%/45% 55% 45% 55%}}
+.blob::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 45%)}
+.blob svg{position:absolute;inset:0;margin:auto;width:62%;height:62%}
+
+/* Vague */
+.wave{height:180px;position:relative;margin-top:-20px}
+.wave svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* Services */
+.services{padding:0 0 110px;background:linear-gradient(180deg,#fff 0%,#f5f7ff 100%)}
+.services .head{max-width:760px;margin:0 auto 70px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:50px;transition:.35s}
+.card:hover{box-shadow:0 30px 60px rgba(14,89,242,.1);transform:translateY(-6px);border-color:transparent}
+.card .ic{width:94px;height:94px;border-radius:10px;background:var(--blue-soft);display:grid;place-items:center;margin-bottom:50px;transition:.35s}
+.card:hover .ic{background:var(--blue)}
+.card .ic svg{width:50px;height:50px;color:var(--blue);transition:.35s}
+.card:hover .ic svg{color:#fff}
+.card h3{font-size:28px;margin-bottom:16px}
+.card .arrow{display:inline-block;margin-top:24px;color:var(--blue)}
+.card .arrow svg{width:26px;height:26px;transition:.3s}
+.card:hover .arrow svg{transform:rotate(45deg)}
+
+/* À propos */
+.about{background:linear-gradient(180deg,#f5f7ff 0%,#eceffe 100%)}
+.about .container{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about ul{margin:28px 0 46px;display:grid;gap:12px;color:var(--heading)}
+.about li{display:flex;gap:14px;align-items:baseline}
+.about li::before{content:"";width:6px;height:6px;background:var(--heading);flex:0 0 6px;transform:translateY(-3px)}
+.collage{position:relative;height:560px}
+.collage .p{position:absolute;border-radius:22px;overflow:hidden;display:grid;place-items:center}
+.collage .p svg{width:42%;height:42%;color:#fff}
+.collage .p1{right:0;top:0;width:68%;height:74%;background:linear-gradient(160deg,#20306b,#0E59F2);transform:rotate(-6deg)}
+.collage .p2{left:0;bottom:0;width:52%;height:60%;background:linear-gradient(160deg,#6f86ff,#3d5cf5);border:8px solid #fff;box-shadow:0 30px 60px rgba(12,21,50,.18)}
+.collage .deco{position:absolute;right:-10px;top:-20px;width:120px;opacity:.35}
+
+/* CTA sombre */
+.consult{position:relative;background:var(--navy);overflow:hidden}
+.consult::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(14,89,242,.55),transparent 35%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 40px,transparent 40px 80px)}
+.consult .container{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:110px 0}
+.consult .tag{color:#fff}
+.consult .tag::before{display:none}
+.consult h2{color:#fff;font-size:clamp(34px,4.4vw,58px)}
+
+/* Bienvenue */
+.welcome .container{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.welcome .call{display:flex;align-items:center;gap:50px;flex-wrap:wrap;margin-top:44px}
+.welcome .call b{display:block;color:var(--blue);font-size:21px;font-weight:600}
+.welcome .call span{font-size:16px}
+.illus{background:radial-gradient(ellipse at 50% 60%,#dfe5ff 0%,#eef1ff 55%,transparent 70%);border-radius:50%;aspect-ratio:1.25/1;display:grid;place-items:center}
+.illus svg{width:85%}
+
+/* Compteurs */
+.stats{border-top:1px solid var(--line)}
+.stats .container{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:100px 0}
+.stat{display:flex;align-items:center;gap:30px}
+.stat .ic{width:112px;height:112px;flex:0 0 112px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.stat .ic svg{width:52px;height:52px;color:#fff}
+.stat strong{display:block;font-size:56px;font-weight:400;color:var(--heading);line-height:1}
+.stat span{text-transform:uppercase;font-size:16px;letter-spacing:.3px}
+.stat strong span{font-size:inherit;text-transform:none;letter-spacing:0}
+
+/* Cycle de travail (sombre) */
+.process{background:linear-gradient(160deg,var(--navy) 0%,#0f1f52 60%,#122a6e 100%);position:relative;overflow:hidden}
+.process::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 100% 100%,transparent 0 30px,rgba(255,255,255,.025) 31px 32px)}
+.process .container{position:relative;z-index:1}
+.process .tag,.process h2{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
+.step{background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.step .b{padding:40px 34px;flex:1}
+.step .num{font-size:52px;font-weight:600;color:transparent;-webkit-text-stroke:1.5px var(--blue);line-height:1;display:block;margin-bottom:18px}
+.step h3{font-size:22px}
+.step .f{background:#eef0f6;padding:22px 34px;display:flex;align-items:center;gap:16px}
+.step .f .ic{width:58px;height:58px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:0 0 58px}
+.step .f svg{width:28px;height:28px;color:#fff}
+.step .f span{color:var(--blue);font-size:15px}
+
+/* Fournisseur */
+.provider{padding:110px 0 0}
+.provider .box{border-radius:26px;background:linear-gradient(180deg,#e6ebff 0%,#f1f4ff 100%);position:relative;overflow:hidden}
+.provider .circuit{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.provider .inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;padding:90px 0 0 80px}
+.provider .txt{padding-bottom:150px}
+.provider .person{height:460px;display:flex;align-items:flex-end;justify-content:center}
+.provider .person svg{height:100%}
+.provider .bar{position:absolute;left:10%;right:0;bottom:0;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;gap:30px;padding:30px 40px;font-size:19px;border-top-left-radius:4px}
+.provider .bar i{width:180px;height:1px;background:rgba(255,255,255,.8)}
+
+/* Clients */
+.brands .grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:70px}
+.brand{height:180px;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:30px;font-weight:600;color:var(--heading);letter-spacing:-.5px;transition:.3s;gap:0}
+.brand:nth-child(3n){border-right:0}
+.brand:nth-last-child(-n+3){border-bottom:0}
+.brand span{display:flex;align-items:center;gap:12px}
+.brand i{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--blue),#7c7cf5);display:block}
+.brand:hover{background:#f7f9ff;color:var(--blue)}
+
+/* Pied de page */
+footer{background:var(--navy);color:#a9b2cc;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(14,89,242,.18),transparent 40%)}
+footer .container{position:relative}
+.f-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:60px;padding:110px 0 80px}
+footer h4{color:#fff;font-size:28px;margin-bottom:26px}
+footer ul{display:grid;gap:8px}
+footer ul a:hover{color:#fff}
+.soc{display:flex;gap:14px;margin-top:34px}
+.soc a{width:56px;height:56px;border-radius:50%;background:var(--navy-2);display:grid;place-items:center;transition:.25s}
+.soc a:hover{background:var(--blue)}
+.soc svg{width:18px;height:18px;color:#fff}
+.f-contact{border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:70px 0}
+.f-contact div.it{display:flex;gap:30px;align-items:center}
+.f-contact .ic{width:106px;height:106px;flex:0 0 106px;border-radius:50%;background:var(--navy-2);display:grid;place-items:center}
+.f-contact .ic svg{width:36px;height:36px;color:#fff}
+.f-contact b{display:block;color:#fff;font-weight:500;font-size:19px;margin-bottom:8px}
+.copy{background:#17224a;color:#fff;text-align:center;padding:30px 0;position:relative}
+
+/* Mobile */
+@media (max-width:1050px){
+  nav,.hdr-right .btn{display:none}
+  .burger{display:grid}
+  nav.open{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 20px 40px rgba(12,21,50,.1);z-index:30}
+  nav.open ul{flex-direction:column;gap:0;padding:10px 5%}
+  nav.open li a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  nav.open .sub{display:flex;position:static;box-shadow:none;padding:0 0 0 14px}
+  header{position:relative}
+  .hero .container,.about .container,.welcome .container,.provider .inner{grid-template-columns:1fr}
+  .blob{margin:0 auto}
+  .cards{grid-template-columns:1fr}
+  .stats .container{grid-template-columns:repeat(2,1fr);row-gap:50px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .consult .container{flex-direction:column;align-items:flex-start}
+  .provider .inner{padding:70px 6% 0}
+  .provider .txt{padding-bottom:0}
+  .provider .bar{left:0;flex-wrap:wrap;gap:14px}
+  .provider .bar i{display:none}
+  .f-top,.f-contact{grid-template-columns:1fr 1fr}
+  .brands .grid{grid-template-columns:repeat(2,1fr)}
+  .brand:nth-child(3n){border-right:1px solid var(--line)}
+  .brand:nth-child(2n){border-right:0}
+  .brand:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+  .brand:nth-last-child(-n+1){border-bottom:0}
+}
+@media (max-width:640px){
+  .section{padding:90px 0}
+  .card{padding:36px}
+  .stats .container,.steps,.f-top,.f-contact{grid-template-columns:1fr}
+  .stat .ic{width:90px;height:90px;flex-basis:90px}
+  .collage{height:420px}
+  .topbar .container{justify-content:center}
+  .topbar ul{justify-content:center;gap:10px 22px}
+  .f-contact .ic{width:84px;height:84px;flex-basis:84px}
+}
+
+/* Logo ELECTIC (d'après les proformas) */
+.brandlogo{display:inline-flex;align-items:center;gap:.28em;text-decoration:none;line-height:1}
+.brandlogo img{height:1.12em;width:auto;display:block;border-radius:.1em}
+.brandlogo b{font-family:'Arial Black','Arial Bold',Gadget,sans-serif;font-weight:900;color:#3853a4;letter-spacing:.02em}
+.brandlogo.light b{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <!-- Barre supérieure -->
+  <div class="topbar">
+    <div class="container">
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lun - Vend | 09H - 18H</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>16 Rue 21, Barré, Treichville, Abidjan</li>
+      </ul>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:electicsarl@gmail.com">electicsarl@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+2250709931570">+225 07 09 93 15 70</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- En-tête -->
+  <header>
+    <div class="container">
+      <a href="#" class="brandlogo" aria-label="ELECTIC" style="font-size:32px"><img src="../../assets/electic-e.png" alt=""><b>ELECTIC</b></a>
+      <nav id="nav">
+        <ul>
+          <li><a href="#" class="active">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#apropos">Nous Electic</a></li>
+          <li><a href="#contact">contact</a></li>
+          <li><a href="#">Langues ▾</a>
+            <ul class="sub"><li><a href="#">🇫🇷 Français</a></li><li><a href="#">🇺🇸 English</a></li></ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="hdr-right">
+        <a href="#devis" class="btn">Demander un devis</a>
+        <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="tag">Bienvenue chez Electic</span>
+        <h1>Une société ouverte, <span>qui se concentre sur l'incorporation de solutions.</span></h1>
+        <p>Nous avons opté pour un management plus participatif et collaboratif pour libérer l’initiative collective, créative, innovante de nos équipes et réformer de manière agile notre entreprise.</p>
+        <div class="actions">
+          <a href="#services" class="btn">Nos Services</a>
+          <a href="#services" class="play" aria-label="Découvrir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16l14-8z"/></svg></a>
+        </div>
+      </div>
+      <div class="blob" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="50" width="140" height="90" rx="8" fill="rgba(255,255,255,.12)"/>
+          <path d="M80 160h40M100 140v20"/>
+          <path d="M55 80l15 15-15 15M85 110h30"/>
+          <circle cx="150" cy="40" r="14" fill="rgba(255,255,255,.2)"/>
+          <path d="M146 40h8M150 36v8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none">
+      <path d="M0 140C240 140 300 20 560 20s380 150 620 150 260-90 260-90" stroke="#dfe5ff" stroke-width="2"/>
+      <path d="M0 60c200 0 380 110 620 110S1080 30 1440 30" stroke="#0E59F2" stroke-width="5"/>
+    </svg>
+  </div>
+</div>
+
+<main>
+<!-- Services -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="head center">
+      <span class="tag center">Nos solutions et Services</span>
+      <h2 class="title">Nos solutions et Services</h2>
+      <p>Nous collaborons étroitement avec nos clients afin de saisir leurs besoins spécifiques et concevoir des solutions technologiques sur mesure.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="25" rx="3"/><path d="M17 41h14M24 33v8M14 17l5 4-5 4M23 25h9"/><circle cx="38" cy="8" r="5" fill="#fff"/><path d="M38 6v4M36 8h4"/></svg></div>
+        <h3>Solution Informatique</h3>
+        <p>Nous nous investissons dans la fourniture de services et de maintenance continus, offrant une gamme variée de prestations pour tous vos besoins.</p>
+        <a href="#devis" class="arrow" aria-label="En savoir plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="30" height="24" rx="2"/><path d="M4 14h30M8 11h.01M11 11h.01"/><rect x="30" y="18" width="14" height="24" rx="2" fill="#fff"/><path d="M35 38h4M35 25l-2 3 2 3M39 25l2 3-2 3"/><path d="M10 26l5-6 4 4 3-3 5 5"/></svg></div>
+        <h3>Solution Digital</h3>
+        <p>Nous proposons toute une palette de services, depuis le travail basé sur des projets jusqu'au support et à la maintenance continus.</p>
+        <a href="#devis" class="arrow" aria-label="En savoir plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- À propos -->
+<section class="section about" id="apropos">
+  <div class="container">
+    <div>
+      <span class="tag">Bienvenue dans notre société</span>
+      <h2 class="title">Nous offrons des solutions, des technologies et des services numériques parfaitement adaptés à toutes les entreprises.</h2>
+      <p>Nous avons décidé d'adopter une approche de gestion plus participative et collaborative pour stimuler la créativité et l'innovation au sein de nos équipes. Nous nous sommes engagés à utiliser notre expérience pour offrir des solutions plus complètes à nos clients et à renforcer notre capacité d'innovation.</p>
+      <ul>
+        <li>Solution Informatique</li>
+        <li>Solution Digital</li>
+        <li>Maintenance</li>
+      </ul>
+      <a href="#services" class="btn">Nos Services</a>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <svg class="deco" viewBox="0 0 100 160" fill="none" stroke="#0E59F2" stroke-width="2"><path d="M60 10c-20 40-40 80-30 120 5 20 30 25 40 5"/><ellipse cx="72" cy="30" rx="12" ry="8" fill="#0E59F2" opacity=".5"/></svg>
+      <div class="p p1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7M15 14.2c.6-.1 1.3-.2 2-.2 2.8 0 5 2.2 5 5"/></svg></div>
+      <div class="p p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- Besoin d'une consultation -->
+<section class="consult" id="devis">
+  <div class="container">
+    <div>
+      <span class="tag">Nous sommes là pour répondre à vos questions 24h/24 et 7j/7</span>
+      <h2>Besoin d'une consultation ?</h2>
+    </div>
+    <a href="mailto:electicsarl@gmail.com?subject=Demande%20de%20devis" class="btn">Obtenez un devis</a>
+  </div>
+</section>
+
+<!-- Fournisseur de solutions -->
+<section class="section welcome">
+  <div class="container">
+    <div>
+      <span class="tag">electic</span>
+      <h2 class="title">Fournisseur de solutions technologiques.</h2>
+      <p>Nos services informatiques visent à offrir des solutions technologiques efficaces et efficientes pour aider les entreprises à atteindre leurs objectifs.</p>
+      <div class="call">
+        <a href="#devis" class="btn">Demander un devis</a>
+        <div><b><a href="tel:+2250709931570">Appelez-nous : +225 07 09 93 15 70</a></b><span>Pour toute question</span></div>
+      </div>
+    </div>
+    <div class="illus" aria-hidden="true">
+      <svg viewBox="0 0 320 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 200c0-60 40-120 120-120s120 60 120 120" fill="#c9d4ff"/>
+        <rect x="95" y="120" width="130" height="80" rx="6" fill="#0E59F2"/>
+        <rect x="105" y="130" width="110" height="58" rx="3" fill="#fff"/>
+        <path d="M115 175l20-22 16 14 18-20 20 16" stroke="#0E59F2" stroke-width="4"/>
+        <path d="M80 200h160" stroke="#14161c" stroke-width="4"/>
+        <circle cx="160" cy="52" r="26" fill="#ff8a65"/>
+        <path d="M150 52h20M160 42v20" stroke="#fff" stroke-width="4"/>
+        <path d="M160 78v22" stroke="#0E59F2" stroke-width="3" stroke-dasharray="4 5"/>
+        <path d="M245 40l25-12-8 26z" fill="#1d2b6b"/>
+        <circle cx="60" cy="110" r="14" fill="#fff" stroke="#0E59F2" stroke-width="3"/>
+        <path d="M54 110h12" stroke="#0E59F2" stroke-width="3"/>
+        <rect x="245" y="95" width="40" height="50" rx="4" fill="#fff" stroke="#9fb3ff" stroke-width="3"/>
+        <path d="M253 108h24M253 118h24M253 128h14" stroke="#9fb3ff" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Compteurs -->
+<section class="stats" aria-label="Chiffres clés">
+  <div class="container">
+    <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div><div><strong><span data-count="48">48</span>+</strong><span>Projets réalisés</span></div></div>
+    <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l3 2.5L7 14M12 14h4"/></svg></div><div><strong>2</strong><span>Cœurs de métier</span></div></div>
+    <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><strong>24/7</strong><span>À votre écoute</span></div></div>
+    <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><div><strong>9</strong><span>Clients de référence</span></div></div>
+  </div>
+</section>
+
+<!-- Cycle de travail -->
+<section class="section process">
+  <div class="container">
+    <span class="tag">Cycle de travail</span>
+    <h2 class="title">Notre cycle de travail</h2>
+    <div class="steps">
+      <div class="step"><div class="b"><span class="num">01</span><h3>Discussion du projet</h3></div><div class="f"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Étape 1</span></div></div>
+      <div class="step"><div class="b"><span class="num">02</span><h3>Réalisation du projet</h3></div><div class="f"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m14.7 6.3 3 3M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16z"/></svg></span><span>Étape 2</span></div></div>
+      <div class="step"><div class="b"><span class="num">03</span><h3>Tester et essayer</h3></div><div class="f"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7 15h10"/></svg></span><span>Étape 3</span></div></div>
+      <div class="step"><div class="b"><span class="num">04</span><h3>Maintenance</h3></div><div class="f"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span>Étape 4</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Qui sommes-nous -->
+<section class="provider">
+  <div class="container">
+    <div class="box">
+      <svg class="circuit" viewBox="0 0 1200 600" preserveAspectRatio="none" fill="none" stroke="#b9c6ff" stroke-width="2">
+        <path d="M0 80h180l60 60h200M0 260h120l80-80h160M300 0v90l40 40M640 0v120l-60 60M0 420h220l60-60"/>
+        <g fill="#e6ebff"><circle cx="440" cy="140" r="7"/><circle cx="360" cy="180" r="7"/><circle cx="340" cy="130" r="7"/><circle cx="580" cy="180" r="7"/><circle cx="280" cy="360" r="7"/></g>
+      </svg>
+      <div class="inner">
+        <div class="txt">
+          <span class="tag">Qui sommes-nous</span>
+          <h2 class="title">Le meilleur de <span class="hl">l’intégration de solution</span> informatique.</h2>
+          <p>Nous développons des solutions performantes et innovantes en nous appuyant notamment sur notre expertise sur ces deux cœurs de métiers de l'informatique et digital.</p>
+          <br><a href="#contact" class="btn">Contactez-nous</a>
+        </div>
+        <div class="person" aria-hidden="true">
+          <svg viewBox="0 0 220 300" fill="none">
+            <circle cx="110" cy="70" r="42" fill="#1d2b6b"/>
+            <circle cx="110" cy="80" r="36" fill="#f2c9a5"/>
+            <path d="M74 70c4-30 66-34 72 0-10-10-60-12-72 0z" fill="#1d2b6b"/>
+            <path d="M20 300c0-80 40-160 90-160s90 80 90 160z" fill="#9fd0ec"/>
+            <path d="M90 140l20 30 20-30" fill="#fff"/>
+            <rect x="40" y="190" width="90" height="62" rx="6" transform="rotate(-25 85 221)" fill="#d7dbe4" stroke="#9aa3b5" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="bar"><span>Disponible 24h/24 et 7j/7</span><i></i><span>Solutions sur mesure</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Clients -->
+<section class="section brands" aria-label="Nos clients">
+  <div class="container">
+    <div class="center"><span class="tag center">Ils nous font confiance</span></div>
+    <h2 class="title center">Nos clients</h2>
+    <div class="grid">
+      <div class="brand"><img src="../../assets/sociam.jpg" alt="SOCIAM" style="height:86px"></div>
+      <div class="brand"><span><i></i>GTI</span></div>
+      <div class="brand"><span><i></i>ISCOLLEGE</span></div>
+      <div class="brand"><span><i></i>AL JAWAD</span></div>
+      <div class="brand"><span><i></i>SMART</span></div>
+      <div class="brand"><span><i></i>IDECA</span></div>
+      <div class="brand"><span><i></i>ACS</span></div>
+      <div class="brand"><span><i></i>LMB</span></div>
+      <div class="brand"><span><i></i>SKYPARK</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Pied de page -->
+<footer id="contact">
+  <div class="container">
+    <div class="f-top">
+      <div>
+        <h4>À propos de nous</h4>
+        <p>À Electic, nous nous efforçons de fournir des solutions personnalisées qui optimisent l'efficacité opérationnelle, stimulent la croissance et renforcent la compétitivité sur le marché.</p>
+        <div class="soc">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.9.6-1 1-1h2V1h-3c-3.3 0-4 2.4-4 4v3H7v4h3v11h4V12h3l.5-4z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.9-1.9 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>lien</h4>
+        <ul><li><a href="#apropos">À propos de nous</a></li><li><a href="#apropos">Notre mission</a></li><li><a href="#apropos">Rencontrez les équipes</a></li><li><a href="#services">Nos projets</a></li><li><a href="#contact">Contactez-nous</a></li></ul>
+      </div>
+      <div>
+        <h4>Explorer</h4>
+        <ul><li><a href="#services">Ce que nous offrons</a></li><li><a href="#services">Offre</a></li><li><a href="#apropos">Notre histoire</a></li><li><a href="#">Derniers messages</a></li><li><a href="#devis">Centre d'aide</a></li></ul>
+      </div>
+    </div>
+    <div class="f-contact">
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Location</b>16 Rue 21, Barree , Immeuble. DAN ,Treichville</div></div>
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Heures d'ouverture</b>Lun - Vend | 08H - 18H</div></div>
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Contactez-nous</b><a href="mailto:electicsarl@gmail.com">electicsarl@gmail.com</a><br><a href="tel:+2250708139313">(+225) 07 08 13 93 13</a></div></div>
+    </div>
+  </div>
+  <div class="copy">2024. Tous droits réservés | Built by ELECTIC</div>
+</footer>
+
+<script>
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+const c=document.querySelector('[data-count]');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();let n=0;const end=+c.dataset.count;const s=setInterval(()=>{c.textContent=++n;if(n>=end)clearInterval(s)},30)}}).observe(c);
+</script>
+<script src="../../versions.js" defer></script>
+</body>
+</html>
